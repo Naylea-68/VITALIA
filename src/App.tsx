@@ -26,7 +26,7 @@ import {
   UserProfile,
   VitaAccessoryId,
 } from './types/vitalia';
-import { OnboardingWelcome } from './
+import { OnboardingWelcome } from './components/OnboardingWelcome';
 import { QrScannerModal } from './components/QrScannerModal';
 import { VitaMascot } from './components/characters/VitaCharacters';
 import { HomeView } from './components/views/HomeView';
