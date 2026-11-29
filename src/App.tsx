@@ -775,16 +775,6 @@ export default function App() {
         </div>
       )}
 
-      {/* VITA RESPONDE AI Assistant Drawer */}
-      <VitaChatDrawer
-        open={vitaChatOpen}
-        onClose={() => setVitaChatOpen(false)}
-        profile={profile}
-        onMessageSent={(question) =>
-          trackInteraction('vita_chat', 'Consultó a VITA RESPONDE', question.slice(0, 120))
-        }
-      />
-
       {/* QR Code Scanner & Cafeteria Poster Modal */}
       <QrScannerModal
         open={qrOpen}
