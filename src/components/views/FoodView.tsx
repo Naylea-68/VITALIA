@@ -246,6 +246,17 @@ export const FoodView: React.FC<FoodViewProps> = ({
           >
             Proyecto escolar
           </button>
+<button
+  type="button"
+  onClick={() => onChangeSubTab('microempresa')}
+  className={`min-h-[42px] px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+    subTab === 'microempresa'
+      ? 'bg-green-600 text-white shadow-xs'
+      : 'text-slate-700 hover:text-slate-900'
+  }`}
+>
+  Microempresa
+</button>
         </div>
       </div>
 
