@@ -433,7 +433,12 @@ export const FoodView: React.FC<FoodViewProps> = ({
                   Elige tu momento del día, tiempo disponible y presupuesto. VITALIA respeta tus gustos y alergias sin contar calorías ni calcular dietas restrictivas.
                 </p>
               </div>
-
+{/* PEDIDOS - RECOGE EN 3-F */}
+<div className="bg-amber-100...border-2 border-amber-400 rounded-2xl p-4 mt-4">
+  <p className="font-bold text-amber-900">🛒 ¿Quieres hacer un pedido?</p>
+  <p className="text-sm text-amber-900 mt-1">Pide tu menú y recógelo en el salón 3-F Jaime Torres Bodet, turno matutino.</p>
+  <p className="text-sm font-bold text-amber-900 mt-1">Ve a la pestaña Microempresa para pedir.</p>
+</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <span className="block text-xs font-semibold text-slate-700 mb-2">Momento</span>
