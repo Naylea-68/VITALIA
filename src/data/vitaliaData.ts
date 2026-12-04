@@ -1,4 +1,4 @@
-yimport {
+import {
   Badge,
   BiotecProject,
   EcologicalChallenge,
