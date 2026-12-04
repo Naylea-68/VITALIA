@@ -1436,9 +1436,9 @@ export const INITIAL_RECIPES: Recipe[] = [
     accentColor: 'amber',
     imageUrl: RECETARIO_BRAND_IMAGES.miguitaFeliz,
     economics: {
-      portionLabel: 'Paquete (2 pzas)',
+      portionLabel: 'Paquete (3 pzas)',
       unitCost: 3.79,
-      suggestedPrice: 10.0,
+      suggestedPrice: 18.00,
       breakdown: [
         { ingredient: 'Avena', portion: 'Porción proporcional', cost: 0.73 },
         { ingredient: 'Plátano', portion: 'Porción proporcional', cost: 0.76 },
@@ -1486,7 +1486,7 @@ export const INITIAL_RECIPES: Recipe[] = [
     economics: {
       portionLabel: '12 oz',
       unitCost: 11.98,
-      suggestedPrice: 18.0,
+      suggestedPrice: 20.00,
       breakdown: [
         { ingredient: 'Naranja', portion: '450 g', cost: 9.0 },
         { ingredient: 'Zanahoria', portion: '100 g', cost: 1.4 },
@@ -1627,7 +1627,7 @@ export const INITIAL_RECIPES: Recipe[] = [
     economics: {
       portionLabel: '12 oz',
       unitCost: 8.0,
-      suggestedPrice: 15.0,
+      suggestedPrice: 20.00,
       breakdown: [
         { ingredient: 'Leche', portion: '250 ml', cost: 3.5 },
         { ingredient: 'Plátano', portion: '120 g', cost: 2.28 },
@@ -1677,7 +1677,7 @@ export const INITIAL_RECIPES: Recipe[] = [
     economics: {
       portionLabel: '1 pieza',
       unitCost: 11.8,
-      suggestedPrice: 20.0,
+      suggestedPrice: 28.00,
       breakdown: [
         { ingredient: 'Pan integral', portion: '2 rebanadas', cost: 2.8 },
         { ingredient: 'Pechuga de pollo', portion: '60 g', cost: 5.7 },
