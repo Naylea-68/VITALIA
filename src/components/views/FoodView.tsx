@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
@@ -27,7 +27,7 @@ import { RecipeIllustration } from '../FoodIllustrations';
 import { RecipeQrGrid } from '../RecipeQrGrid';
 import { BiotecPanel } from './BiotecPanel';
 import { SchoolProjectPanel } from './SchoolProjectPanel';
-
+import MicroempresaView from './MicroempresaView';
 interface FoodViewProps {
   subTab: FoodSubTab;
   onChangeSubTab: (sub: FoodSubTab) => void;
@@ -437,7 +437,7 @@ export const FoodView: React.FC<FoodViewProps> = ({
 <div className="bg-amber-100...border-2 border-amber-400 rounded-2xl p-4 mt-4">
   <p className="font-bold text-amber-900">🛒 ¿Quieres hacer un pedido?</p>
   <p className="text-sm text-amber-900 mt-1">Pide tu menú y recógelo en el salón 3-F Jaime Torres Bodet, turno matutino.</p>
-  <p className="text-sm font-bold text-amber-900 mt-1">Ve a la pestaña Microempresa para pedir.</p>
+  <p className="text-sm font-bold text-amber-900 mt-1">Ve a la pestaña Proyecto escolar para pedir.</p>
 </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -1030,7 +1030,10 @@ export const FoodView: React.FC<FoodViewProps> = ({
 
       {/* 4. PROYECTO ESCOLAR (ECONOMÍA Y CARTELES QR CON LOGOS) */}
       {subTab === 'escolar' && (
+<>
         <SchoolProjectPanel recipes={recipes} onSelectRecipe={openRecipeDetail} />
+<MicroempresaView />
+  </>
       )}
 
       {/* Recipe Detail Modal */}
