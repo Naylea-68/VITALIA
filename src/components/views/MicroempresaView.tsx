@@ -6,13 +6,69 @@ const RECETAS = [
   { id: 3, nombre: "Jugo de piña con limón", tipo: "bebida", precio: 15, img: "🍍", desc: "Refrescante y perfecto para el calor." },
   { id: 4, nombre: "Licuado de fresa", tipo: "bebida", precio: 25, img: "🍓", desc: "Nutri sorbo - 12 oz, cremoso y dulce." },
   { id: 5, nombre: "Licuado de plátano", tipo: "bebida", precio: 20, img: "🍌", desc: "Nutri sorbo - 12 oz, con mucha energía." },
-  { id: 6, nombre: "Sándwich de pollo con aderezo fit de yogurt", tipo: "sandwich", precio: 20, img: "🥪", desc: "Llenador, rico y saludable." },
+  { id: 6, nombre: "Sándwich de pollo con aderezo fit de yogurt", tipo: "sandwich", precio: 28, img: "🥪", desc: "Llenador, rico y saludable." },
 ];
 
 const OPCIONES: any = {
-  bebida: { base: ["Agua", "Leche light"], fruta: ["Fresa", "Plátano", "Piña", "Naranja"], extra: ["Sin azúcar", "Con miel", "Con hielo extra"] },
-  snack: { base: ["Avena", "Plátano"], sabor: ["Canela", "Chocolate", "Miel"], tamano: ["Paquete 2 pzas", "Paquete 4 pzas"] },
-  sandwich: { pan: ["Pan integral", "Pan blanco"], proteina: ["Pollo", "Sin pollo"], aderezo: ["Yogur fit", "Sin aderezo", "Extra aderezo"] },
+  // VITALIA-REC-01
+  "Galletas saludables de avena y plátano": {
+    ingredientes: ["Plátano maduro", "Avena", "Canela", "Miel", "Pasas", "Chispas de chocolate amargo"],
+    tamano: ["Paquete 2 pzas", "Paquete 4 pzas"],
+    extras: [
+      { nombre: "Extra chispas de chocolate amargo", precio: 5 },
+      { nombre: "Extra pasas", precio: 5 },
+      { nombre: "Extra miel", precio: 5 },
+    ]
+  },
+  // VITALIA-REC-02
+  "Jugo natural de naranja y zanahoria": {
+    ingredientes: ["Naranja", "Zanahoria", "Agua", "Hielo"],
+    extras: [
+      { nombre: "Extra naranja", precio: 5 },
+      { nombre: "Extra zanahoria", precio: 5 },
+    ]
+  },
+  // VITALIA-REC-03
+  "Jugo de piña con limón": {
+    ingredientes: ["Piña", "Jugo de limón", "Agua", "Hielo"],
+    extras: [
+      { nombre: "Extra piña", precio: 5 },
+      { nombre: "Extra limón", precio: 5 },
+    ]
+  },
+  // VITALIA-REC-04
+  "Licuado de fresa": {
+    base: ["Agua", "Leche entera", "Leche deslactosada", "Leche light"],
+    ingredientes: ["Fresa", "Leche", "Avena", "Miel"],
+    extras: [
+      { nombre: "Extra fresa", precio: 5 },
+      { nombre: "Extra miel", precio: 5 },
+      { nombre: "Extra avena", precio: 5 },
+      { nombre: "Agregar plátano (Plátano + Fresa)", precio: 5 },
+    ]
+  },
+  // VITALIA-REC-05
+  "Licuado de plátano": {
+    base: ["Agua", "Leche entera", "Leche deslactosada", "Leche light"],
+    ingredientes: ["Plátano", "Leche", "Avena", "Canela", "Hielo"],
+    extras: [
+      { nombre: "Extra plátano", precio: 5 },
+      { nombre: "Extra miel", precio: 5 },
+      { nombre: "Agregar fresa (Plátano + Fresa)", precio: 5 },
+    ]
+  },
+  // VITALIA-REC-06
+  "Sándwich de pollo con aderezo fit de yogur": {
+    pan: ["Pan integral", "Pan blanco"],
+    ingredientes: ["Pollo", "Lechuga", "Jitomate", "Cebolla morada", "Aguacate", "Queso panela / Oaxaca light", "Aderezo fit de yogur"],
+    extras: [
+      { nombre: "Extra pollo", precio: 10 },
+      { nombre: "Extra aguacate", precio: 5 },
+      { nombre: "Extra queso", precio: 5 },
+      { nombre: "Extra jitomate / lechuga / cebolla", precio: 5 },
+    ]
+  }
+};
 };
 
 export default function MicroempresaView() {
@@ -27,28 +83,66 @@ export default function MicroempresaView() {
   const filtradas = tipo === "todos" ? RECETAS : RECETAS.filter((r) => r.tipo === tipo);
   const total = pedido.reduce((s, p) => s + p.precio * p.cantidad, 0);
 
-  const elegirOpcion = (recetaId: number, grupo: string, valor: string) => {
-    setSeleccion((prev: any) => ({ ...prev, [recetaId]: { ...prev[recetaId], [grupo]: valor } }));
-  };
+  // Elegir 1 sola opción (base, pan, tamaño)
+const elegirOpcion = (recetaId: number, grupo: string, valor: string) => {
+  setSeleccion((prev: any) => ({ ...prev, [recetaId]: { ...prev[recetaId], [grupo]: valor } }));
+};
 
-  const agregar = (receta: any) => {
-    const opcionesElegidas = seleccion[receta.id] || {};
-    const textoOpciones = Object.values(opcionesElegidas).join(", ");
-    setPedido([...pedido, { ...receta, cantidad: 1, opciones: textoOpciones }]);
-    setMensaje(`¡Agregaste ${receta.nombre}! Ya llevas ${pedido.length + 1} producto(s).`);
-  };
+// Palomear / despalomear ingredientes Sí / No
+const toggleIngrediente = (recetaId: number, ingrediente: string) => {
+  setSeleccion((prev: any) => {
+    const actual = prev[recetaId]?.ingredientes || [];
+    const nuevo = actual.includes(ingrediente)
+      ? actual.filter((x: string) => x !== ingrediente)
+      : [...actual, ingrediente];
+    return { ...prev, [recetaId]: { ...prev[recetaId], ingredientes: nuevo } };
+  });
+};
 
-  const cambiarCantidad = (index: number, cambio: number) => {
-    const nuevo = [...pedido];
-    nuevo[index].cantidad = Math.max(1, nuevo[index].cantidad + cambio);
-    setPedido(nuevo);
-  };
+// Palomear / despalomear extras con precio
+const toggleExtra = (recetaId: number, extra: any) => {
+  setSeleccion((prev: any) => {
+    const actual = prev[recetaId]?.extras || [];
+    const existe = actual.find((x: any) => x.nombre === extra.nombre);
+    const nuevo = existe
+      ? actual.filter((x: any) => x.nombre !== extra.nombre)
+      : [...actual, extra];
+    return { ...prev, [recetaId]: { ...prev[recetaId], extras: nuevo } };
+  });
+};
 
-  const confirmar = () => {
-    if (!nombre || !grado || !seccion) return setMensaje("⚠️ Escribe tu nombre, grado y sección.");
-    if (pedido.length === 0) return setMensaje("⚠️ Agrega al menos un producto.");
-    setMensaje(`✅ ¡Gracias ${nombre} de ${grado} ${seccion}! Tu pedido es de $${total}. ¡Te esperamos en la microempresa!`);
-  };
+const agregar = (receta: any) => {
+  const sel = seleccion[receta.id] || {};
+  const ingredientesFinal = sel.ingredientes || OPCIONES[receta.nombre]?.ingredientes || [];
+  const extrasFinal = sel.extras || [];
+  const precioExtras = extrasFinal.reduce((s: number, e: any) => s + e.precio, 0);
+  const base = sel.base ? `Base: ${sel.base} | ` : "";
+  const pan = sel.pan ? `Pan: ${sel.pan} | ` : "";
+  const tamano = sel.tamano ? `Tamaño: ${sel.tamano} | ` : "";
+  const textoOpciones = `${base}${pan}${tamano}Lleva: ${ingredientesFinal.join(", ")}${extrasFinal.length ? ` | Extras: ${extrasFinal.map((e: any) => `${e.nombre} $${e.precio}`).join(", ")}` : ""}`;
+  
+  setPedido([...pedido, { ...receta, cantidad: 1, opciones: textoOpciones, precioFinal: receta.precio + precioExtras }]);
+  setMensaje(`¡Agregaste ${receta.nombre}! Ya llevas ${pedido.length + 1} producto(s).`);
+};
+
+const cambiarCantidad = (index: number, cambio: number) => {
+  const nuevo = [...pedido];
+  nuevo[index].cantidad = Math.max(1, nuevo[index].cantidad + cambio);
+  setPedido(nuevo);
+};
+
+const confirmar = () => {
+  if (!nombre || !grado || !seccion) return setMensaje("⚠️ Escribe tu nombre, grado y sección");
+  if (pedido.length === 0) return setMensaje("⚠️ Agrega al menos un producto.");
+  const total = pedido.reduce((s, p: any) => s + (p.precioFinal || p.precio) * p.cantidad, 0);
+  const detalle = pedido.map((p: any) => `- ${p.nombre} x${p.cantidad} | ${p.opciones} | $${(p.precioFinal || p.precio) * p.cantidad}`).join("\n");
+  const cuerpo = `NUEVO PEDIDO VITALIA\n\nNombre: ${nombre}\nGrado: ${grado} ${seccion}\n\n${detalle}\n\nTotal: $${total}`;
+  
+  // Pon aquí los 3 correos reales, separados por coma
+  const correos ="nancymirandalucero@gmail.com,nayleasegovia@icloud.com,Me356lissa@gmail.com";
+  window.location.href = `mailto:${correos}?subject=Pedido Vitalia - ${nombre} ${grado} ${seccion}&body=${encodeURIComponent(cuerpo)}`;
+  setMensaje(`✅ ¡Gracias ${nombre}! Tu pedido es de $${total}. ¡Te esperamos!`);
+};
 
   return (
     <div className="p-4 bg-[#FDF2DF] min-h-screen">
