@@ -1438,7 +1438,7 @@ export const INITIAL_RECIPES: Recipe[] = [
     economics: {
       portionLabel: 'Paquete (3 pzas)',
       unitCost: 3.79,
-      suggestedPrice: 18.00,
+      suggestedPrice: 18.00 ,
       breakdown: [
         { ingredient: 'Avena', portion: 'Porción proporcional', cost: 0.73 },
         { ingredient: 'Plátano', portion: 'Porción proporcional', cost: 0.76 },
