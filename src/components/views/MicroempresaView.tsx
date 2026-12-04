@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 const RECETAS = [
-  { id: 1, nombre: "Galletas saludables de avena y plátano", tipo: "snack", precio: 10, img: "🍪", desc: "Muy ricas y saludables, sin azúcar refinada." },
-  { id: 2, nombre: "Jugo natural de naranja y zanahoria", tipo: "bebida", precio: 18, img: "🥕", desc: "Natural y con mucha vitamina C." },
+  { id: 1, nombre: "Galletas saludables de avena y plátano"3 piezas , tipo: "snack", precio: 18, img: "🍪", desc: "Muy ricas y saludables, sin azúcar refinada." },
+  { id: 2, nombre: "Jugo natural de naranja y zanahoria", tipo: "bebida", precio: 20, img: "🥕", desc: "Natural y con mucha vitamina C." },
   { id: 3, nombre: "Jugo de piña con limón", tipo: "bebida", precio: 15, img: "🍍", desc: "Refrescante y perfecto para el calor." },
   { id: 4, nombre: "Licuado de fresa", tipo: "bebida", precio: 25, img: "🍓", desc: "Nutri sorbo - 12 oz, cremoso y dulce." },
-  { id: 5, nombre: "Licuado de plátano", tipo: "bebida", precio: 15, img: "🍌", desc: "Nutri sorbo - 12 oz, con mucha energía." },
+  { id: 5, nombre: "Licuado de plátano", tipo: "bebida", precio: 20, img: "🍌", desc: "Nutri sorbo - 12 oz, con mucha energía." },
   { id: 6, nombre: "Sándwich de pollo con aderezo fit de yogurt", tipo: "sandwich", precio: 20, img: "🥪", desc: "Llenador, rico y saludable." },
 ];
 
